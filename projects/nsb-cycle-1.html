@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSB Cycle 1: Data-Driven Product Discovery in Guadeloupe | Samuel Nubery</title>
+<meta name="description" content="From field surveys to product decisions: 169 responses, 1,337 product votes and a reproducible decision framework.">
+<meta property="og:title" content="NSB Cycle 1: Data-Driven Product Discovery in Guadeloupe | Samuel Nubery">
+<meta property="og:description" content="From field surveys to product decisions: 169 responses, 1,337 product votes and a reproducible decision framework.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a href="../fr/nsb-cycle-1.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>NSB Cycle 1: Data-Driven Product Discovery in Guadeloupe</h1><p class="lead">From field surveys to product decisions: 169 responses, 1,337 product votes and a reproducible decision framework.</p><p class="status ">Consumer discovery completed, bakery pilot in design</p><ul class="tags"><li>Field research</li><li>Python</li><li>Data modelling</li><li>Decision rules</li></ul></header>
+<div class="visual"><img src="../assets/img/shelf.svg" alt="Shelf of 25 cans, 4 of them highlighted as shortlisted" width="452"></div>
+<section class="part"><h2>Problem</h2><div><p>Small retailers and importers risk buying unfamiliar products before knowing whether local consumers actually want them.</p><p><strong>Question:</strong> which imported beverages and snacks should be tested, reordered, repositioned or abandoned before larger purchasing commitments are made?</p></div></section>
+<section class="part"><h2>My role</h2><div><p>I ran the project alone, as founder of NSB.</p><ul><li>Designed and deployed the field surveys</li><li>Cleaned and restructured the data</li><li>Built the product decision framework</li><li>Separated private operational data from publishable data</li></ul></div></section>
+<section class="part"><h2>Data</h2><div><ul><li>169 responses and 1,337 product votes, collected in November 2026</li><li>43 products, of which 25 were drinks, split into six groups</li><li>One reference drink shown in every group, so groups can be compared</li></ul><p>Answers were collected in person and through a link or NFC card.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><div class="inline-figure"><img src="../assets/img/nsb-flow.svg" alt="Data flow: field survey, cleaning, structured votes, decision rule, recommendation" width="440"></div><p>Four signals are kept apart because they mean different things: declared interest, first choice, acceptable price and purchase intention.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Photos before stock.</strong> New products were shown as photos before any purchase, so rejecting one costs no stock.</li><li><strong>Three conditions for a pre-order.</strong> At least 60% declared interest, at least 10 points above the reference drink in the same group, and at least 5 first choices.</li><li><strong>Sensitivity check.</strong> I tried 36 combinations of thresholds. The same four drinks came out most often, 18 to 27 times each. The next one came out 9 times.</li><li><strong>One row per person and product.</strong> This structure is prepared for PostgreSQL and future automation.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>A documented recommendation for each drink tested. Four of 25 drinks met the pre-order rule. Snacks received a lighter ranking based on declared interest only.</p><p>One finding changed the plan: energy drinks split the audience. About 65% of people who already buy them were interested, against 27% of the others. They need their own offer.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>Declared interest is not the same as a purchase. The next validation stage is a bakery pilot using observed sales, stock movement and reorder data.</li><li>Each drink received about 28 votes, so the margin of error is around 17 points. The four shortlisted drinks cannot be ranked against each other.</li><li>People were approached where I could reach them. The sample does not represent all of Guadeloupe.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Consumer discovery completed. Bakery pilot in design. The bakery market has not been validated yet.</p><p><strong>Next steps:</strong> test whether a model can predict interest in products nobody has seen. This work is experimental and no decision relies on it.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/nsb-gateway">Survey gateway code on GitHub (in French)</a></li><li class="pending">Analysis repository not yet published</li><li class="pending">Zenodo release in preparation</li><li><a href="bakery-pilot.html">Planned bakery pilot</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace Immo property sales | Samuel Nubery</title>
+<meta name="description" content="A relational database that answers 12 business questions about French property sales.">
+<meta property="og:title" content="Laplace Immo property sales | Samuel Nubery">
+<meta property="og:description" content="A relational database that answers 12 business questions about French property sales.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Laplace Immo property sales</h1><p class="lead">A relational database that answers 12 business questions about French property sales.</p><p class="status done">Completed</p><ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Data modelling</li><li>pgAdmin</li></ul></header>
+<div class="visual"><img src="../assets/img/laplace.svg" alt="Data model: region, commune, property and sale tables" width="440"></div>
+<section class="part"><h2>Problem</h2><div><p>A property network wanted to compare prices and sales volumes across regions, from several public files. This is an OpenClassrooms training scenario.</p></div></section>
+<section class="part"><h2>My role</h2><div><p>Data dictionary, data model, database creation, loading and queries.</p></div></section>
+<section class="part"><h2>Data</h2><div><p>French public property sales for the first half of 2020, with geographic and population references. After preparation: 34,169 sales, 34,169 properties, 3,125 communes and 17 regions.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><p>One data dictionary drives the model, the SQL schema and the import files. Row counts were checked against the source files after loading.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Region in its own table.</strong> A region name depends on the region, not on the commune.</li><li><strong>Buyer names removed.</strong> They were personal data with no use for the 12 questions.</li><li><strong>Commune codes stored as text.</strong> Overseas codes keep their full five characters, so joins work.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>12 SQL queries, one for each business question, rerun and matched against the results first presented.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>241 properties with inconsistent floor areas are excluded from price per square metre.</li><li>18 sales without a price are kept but not used in price calculations.</li><li>Six months of data cannot show a long-term trend.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Completed, September 2026.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li class="pending">SQL code not yet published</li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>

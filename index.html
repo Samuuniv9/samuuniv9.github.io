@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Nubery | Data Engineer in Training</title>
+<meta name="description" content="I build data systems that turn fragmented operational and market data into clear decisions for small businesses and local governments.">
+<meta property="og:title" content="Samuel Nubery | Data Engineer in Training">
+<meta property="og:description" content="I build data systems that turn fragmented operational and market data into clear decisions for small businesses and local governments.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Main"><a href="index.html#nsb">Case study</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="fr/index.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>Samuel Nubery</h1>
+<p class="role">Data Engineer in Training | Market and Territorial Data Systems</p>
+<p class="lead">I build data systems that turn fragmented operational and market data into clear decisions for small businesses and local governments.</p>
+<p class="facts">Based in Guadeloupe, France. International experience in California and the United Kingdom. OpenClassrooms Data Engineer program, expected May 2027.</p>
+<div class="actions"><a class="button" href="projects/nsb-cycle-1.html">Read the NSB case study</a><a href="https://github.com/Samuuniv9">GitHub profile</a></div>
+</div></section>
+<section class="section band" id="nsb"><div class="wrap two">
+<div><h2>NSB Cycle 1: <span class="keep">data-driven</span> product discovery in Guadeloupe</h2>
+<p class="status">Consumer discovery completed, bakery pilot in design</p>
+<p class="measure">169 survey responses, 1,337 product votes and a reproducible decision framework</p>
+<p>Small retailers and importers risk buying unfamiliar products before knowing whether local consumers want them. I ran the field survey, structured the data and turned it into a recommendation for each drink tested.</p>
+<p>Declared interest is not the same as a purchase. The next stage will measure real sales in bakeries.</p>
+<ul class="tags"><li>Field research</li><li>Python</li><li>Data modelling</li><li>Decision rules</li></ul>
+<ul class="links"><li><a href="projects/nsb-cycle-1.html">Case study and methodology</a></li><li><a href="https://github.com/Samuuniv9/nsb-gateway">Survey gateway code (in French)</a></li><li class="pending">Analysis code not yet published</li><li class="pending">Zenodo release in preparation</li></ul></div>
+<figure class="figure"><img src="assets/img/shelf.svg" alt="Shelf of 25 cans, 4 of them highlighted as shortlisted" width="452"><figcaption>Of 25 drinks shown as photos, 4 met the rule for a pre-order offer.</figcaption></figure>
+</div></section>
+<section class="section"><div class="wrap two"><h2>What I work on</h2><div><p>I build market intelligence and operational data systems for small retailers and local economies, starting with Guadeloupe. On a small island market, one wrong order ties up cash for weeks.</p><p>My background is in accounting and management. I start from the decision a business has to make, then design the data needed to make it.</p></div></div></section>
+<section class="section" id="projects"><div class="wrap"><h2>Technical projects</h2><p>These projects are part of my OpenClassrooms Data Engineer program. The clients are training scenarios.</p>
+<article class="project"><div class="visual"><img src="assets/img/medical.svg" alt="Pipeline: source CSV, checks, loading into MongoDB, checks again" width="440"></div><div><h3><a href="projects/medical-migration.html">Medical data migration</a></h3><p class="status done">Completed</p><p class="measure">55,500 admissions migrated, with 24 automated tests</p><p>A migration from CSV to MongoDB that can be interrupted and restarted without losing or duplicating records.</p><ul class="tags"><li>Python</li><li>MongoDB</li><li>Docker</li><li>pytest</li></ul><ul class="links"><li><a href="https://github.com/Samuuniv9/migration-donnees-medicales-mongodb">Code on GitHub</a></li></ul></div></article>
+<article class="project"><div class="visual"><img src="assets/img/noscites.svg" alt="Cluster diagram: a query router sends Paris data to one shard and Lyon data to another" width="440"></div><div><h3><a href="projects/noscites.html">NosCités short-term rentals</a></h3><p class="status ">Technical work completed, final defence pending</p><p class="measure">105,858 listings spread over a two-shard cluster</p><p>Restoring a lost rental database, analysing it, then designing it to survive a server failure.</p><ul class="tags"><li>MongoDB</li><li>Polars</li><li>Power BI</li><li>Replication</li><li>Sharding</li></ul><ul class="links"><li class="pending">Code not yet published</li></ul></div></article>
+<article class="project"><div class="visual"><img src="assets/img/laplace.svg" alt="Data model: region, commune, property and sale tables" width="440"></div><div><h3><a href="projects/laplace-immo.html">Laplace Immo property sales</a></h3><p class="status done">Completed</p><p class="measure">34,169 property sales modelled in four tables</p><p>A relational database built from French public property data to answer 12 business questions.</p><ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Data modelling</li></ul><ul class="links"><li class="pending">Code not yet published</li></ul></div></article>
+<article class="project"><div class="visual"><img src="assets/img/seattle.svg" alt="Pipeline: building data, features, five models compared, tuned model, local API" width="440"></div><div><h3><a href="projects/seattle-energy.html">Seattle building energy</a></h3><p class="status ">In finalization, cloud deployment pending</p><p class="measure">Test R² of about 0.67 on buildings the model had never seen</p><p>Predicting how much energy a building uses from its size, age and activity, then serving the model through an API.</p><ul class="tags"><li>Python</li><li>scikit-learn</li><li>BentoML</li></ul><ul class="links"><li class="pending">Code not yet published</li></ul></div></article>
+</div></section>
+<section class="section band" id="bakery"><div class="wrap two"><div><h2>Next: Bakery Product Test Network</h2><p class="status plan">Pilot in design</p><p>A data-enabled product testing and pooled procurement system for independent bakeries in Guadeloupe. The aim is to replace declared interest with observed sales, stock movements and reorders.</p><p>No bakery has joined yet and there are no commercial results to report.</p><p><a href="projects/bakery-pilot.html">See the planned system</a></p></div><figure class="figure"><img src="assets/img/bakery.svg" alt="Eight planned data entities, from bakery to grouped order" width="440"><figcaption>Planned data model. Nothing here is in production.</figcaption></figure></div></section>
+<section class="section" id="skills"><div class="wrap"><h2>Skills</h2><dl class="skills"><div><dt>Data engineering</dt><dd>SQL, PostgreSQL, MongoDB, Python, Polars, Docker</dd></div><div><dt>Analytics</dt><dd>Power BI, exploratory analysis, machine learning, field research</dd></div><div><dt>Business domain</dt><dd>Accounting, management, product discovery, import-export, retail operations</dd></div></dl></div></section>
+<section class="section" id="evidence"><div class="wrap"><h2>How I document my work</h2><ul class="layers"><li><h3>Portfolio</h3><p>The business problem, method, results and lessons, written for any reader.</p></li><li><h3>GitHub</h3><p>The code, architecture, tests and history, for technical review.</p></li><li><h3>Zenodo</h3><p>Citable releases with methodology, data dictionary and anonymized or aggregated data. First release in preparation.</p></li></ul><p class="after">I never publish names, phone numbers, raw answers, supplier terms or margins.</p></div></section>
+<section class="section" id="about"><div class="wrap two"><h2>About</h2><div><p>I studied management and accounting, with a year in England and a year at a university in California along the way. I then trained in data analysis before starting the Data Engineer program.</p><p>NSB is my own venture, run under my business R-Strategic Insight. It gives me a real market to test what I learn.</p></div></div></section>
+<section class="section" id="contact"><div class="wrap two"><h2>Contact</h2><div><p>You can reach me through my <a href="https://github.com/Samuuniv9">GitHub profile</a>.</p>
+<!-- TO COMPLETE BEFORE RELEASE: add a professional email address and the LinkedIn profile here. -->
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>
