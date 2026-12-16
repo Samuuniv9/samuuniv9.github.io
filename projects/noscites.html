@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NosCités short-term rentals | Samuel Nubery</title>
+<meta name="description" content="A rental database restored from a backup, analysed, then designed to survive a server failure.">
+<meta property="og:title" content="NosCités short-term rentals | Samuel Nubery">
+<meta property="og:description" content="A rental database restored from a backup, analysed, then designed to survive a server failure.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>NosCités short-term rentals</h1><p class="lead">A rental database restored from a backup, analysed, then designed to survive a server failure.</p><p class="status ">Technical work completed, final defence pending</p><ul class="tags"><li>MongoDB</li><li>Python</li><li>Polars</li><li>Power BI</li><li>Replication</li><li>Sharding</li></ul></header>
+<div class="visual"><img src="../assets/img/noscites.svg" alt="Cluster diagram: a query router sends Paris data to one shard and Lyon data to another" width="440"></div>
+<section class="part"><h2>Problem</h2><div><p>An association that studies how short-term rentals affect housing lost its Paris database. Only a CSV backup remained. This is an OpenClassrooms training scenario.</p></div></section>
+<section class="part"><h2>My role</h2><div><p>Data import, analysis, dashboard and database architecture.</p></div></section>
+<section class="part"><h2>Data</h2><div><p>95,885 Paris listings collected in June 2024 and 9,973 Lyon listings: 105,858 in total, with 75 fields each.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><p>MongoDB queries and Polars produced the statistics, and Power BI the dashboard. I then built a replica set with an arbiter, and a separate cluster with one shard per city.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Shard key on city, then identifier.</strong> City alone has only two values and cannot be split. A hashed key would have mixed both cities on both sites.</li><li><strong>An arbiter for elections.</strong> It votes without storing data, which avoids a third data server.</li><li><strong>A Python source for Power BI.</strong> It replaces a MongoDB connector that is no longer maintained.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>When I stopped the Paris server, the Lyon copy took over as primary. In the sharded cluster, each city sits entirely on its own shard.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>All servers ran on one computer, on different ports. Network failures between two real sites were not tested.</li><li>An unavailable day may be booked or blocked by the host, so booking rates are estimates.</li><li>In production, each shard would itself need replication.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Technical work completed in December 2026. Final defence pending.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li class="pending">Code and dashboard not yet published</li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>

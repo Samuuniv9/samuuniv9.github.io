@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical data migration | Samuel Nubery</title>
+<meta name="description" content="A CSV file of hospital admissions moved to MongoDB, with nothing lost, duplicated or silently corrected.">
+<meta property="og:title" content="Medical data migration | Samuel Nubery">
+<meta property="og:description" content="A CSV file of hospital admissions moved to MongoDB, with nothing lost, duplicated or silently corrected.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Medical data migration</h1><p class="lead">A CSV file of hospital admissions moved to MongoDB, with nothing lost, duplicated or silently corrected.</p><p class="status done">Completed</p><ul class="tags"><li>Python</li><li>pandas</li><li>MongoDB</li><li>Docker</li><li>pytest</li></ul></header>
+<div class="visual"><img src="../assets/img/medical.svg" alt="Pipeline: source CSV, checks, loading into MongoDB, checks again" width="440"></div>
+<section class="part"><h2>Problem</h2><div><p>A client kept patient admissions in one CSV file that no longer scaled. This is an OpenClassrooms training scenario.</p></div></section>
+<section class="part"><h2>My role</h2><div><p>Design, development, tests and documentation.</p></div></section>
+<section class="part"><h2>Data</h2><div><p>55,500 admissions in 15 columns, supplied with the exercise. The data file is not in the repository.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><p>Docker Compose starts MongoDB and the migration script. The script checks the file, converts types, loads the documents in batches, then checks the database and writes a report.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Stable identifiers.</strong> Each record gets an identifier computed from its content, so a restart never creates duplicates.</li><li><strong>Report anomalies, do not fix them.</strong> 534 duplicate rows and 108 negative amounts were flagged. Correcting them is the client’s decision.</li><li><strong>Least privilege.</strong> Separate accounts for administration, migration and read-only analysis. Passwords stay out of the code.</li><li><strong>Validation inside the database.</strong> MongoDB rejects badly typed documents, whichever program writes them.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>All 55,500 admissions are found in the database after loading. 24 automated tests cover restarts, interrupted loads, new files and full replacement.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>If the client edits a value, the record is seen as new. A lasting fix needs an admission identifier from the source.</li><li>The automated tests use a simulated MongoDB. Real runs rely on the checks before and after loading.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Completed, November 2026.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/migration-donnees-medicales-mongodb">Code, diagrams and setup guide on GitHub (in French)</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>

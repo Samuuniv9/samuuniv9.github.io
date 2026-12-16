@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperSmartMarket sales audit | Samuel Nubery</title>
+<meta name="description" content="Why a retailer’s past revenue kept changing, and how to make it stop.">
+<meta property="og:title" content="SuperSmartMarket sales audit | Samuel Nubery">
+<meta property="og:description" content="Why a retailer’s past revenue kept changing, and how to make it stop.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>SuperSmartMarket sales audit</h1><p class="lead">Why a retailer’s past revenue kept changing, and how to make it stop.</p><p class="status done">Completed</p><ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Data quality</li><li>Audit</li></ul></header>
+<div class="visual"><img src="../assets/img/supermarket.svg" alt="Bars: revenue of 275,187 euros seen on 14 August, then 284,244 euros seen on 16 August" width="440"></div>
+<section class="part"><h2>Problem</h2><div><p>The dashboard showed €275,186.59 for 14 August 2024 on the day, then €284,243.88 two days later. Nobody could explain the change. This is an OpenClassrooms training scenario.</p></div></section>
+<section class="part"><h2>My role</h2><div><p>Data audit, documentation of the database, SQL analysis, recommendations and prototype.</p></div></section>
+<section class="part"><h2>Data</h2><div><p>One day of sales (41,377 items), with products, customers, employees and calendar, plus 207,489 log lines covering two days.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><p>I rebuilt the data as a star schema in PostgreSQL, checked every table against its source, then crossed the sales with the logs.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Close each day.</strong> A trigger refuses any sale added to a closed day. Corrections go through one procedure that requires a reason.</li><li><strong>Keep the price with the sale.</strong> Revenue was recalculated at current prices, so each price change rewrote the past.</li><li><strong>Log every write automatically.</strong> 207,469 operations came from an account missing from the employee table.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>The gap of €9,057.29 comes from 1,379 items entered on 15 August, when stores were closed, but dated 14 August. The figures match to the cent.</p><p>Seven tests replay the incidents on the corrected prototype, and all pass. Revenue stays the same even if every price doubles.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>The prototype runs on PostgreSQL. The company uses SQL Server and a separate analysis cube, so the rules would need adapting.</li><li>Only one day of sales was available.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Completed, October 2026.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/supersmartmarket-sales-audit">SQL scripts, sample data and tests on GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>

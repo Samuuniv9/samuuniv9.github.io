@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy market preselection | Samuel Nubery</title>
+<meta name="description" content="Which countries should an online school study first? An answer from World Bank education data, with its limits.">
+<meta property="og:title" content="Academy market preselection | Samuel Nubery">
+<meta property="og:description" content="Which countries should an online school study first? An answer from World Bank education data, with its limits.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
+<main id="main" class="case">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Academy market preselection</h1><p class="lead">Which countries should an online school study first? An answer from World Bank education data, with its limits.</p><p class="status done">Completed</p><ul class="tags"><li>Python</li><li>pandas</li><li>Statistics</li><li>uv</li></ul></header>
+<div class="visual"><img src="../assets/img/edstats.svg" alt="Funnel: 216 countries, 15 indicators, 6 kept, 175 countries ranked, 10 markets" width="440"></div>
+<section class="part"><h2>Problem</h2><div><p>An online school wants to expand abroad and needs a shortlist of countries before paying for market studies. This is an OpenClassrooms training scenario.</p></div></section>
+<section class="part"><h2>My role</h2><div><p>Data quality review, indicator selection, scoring and presentation.</p></div></section>
+<section class="part"><h2>Data</h2><div><p>Five World Bank EdStats files covering 3,665 indicators. The comparison uses averages for 2010 to 2015.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><p>Each filter is recorded: regional aggregates removed, indicators with too little coverage dropped, redundant indicators removed, then countries ranked on four variables.</p></div></section>
+<section class="part"><h2>Technical decisions</h2><div><ul><li><strong>Missing stays missing.</strong> No value was replaced by zero or estimated.</li><li><strong>Rank correlation.</strong> Country sizes are very uneven, so Spearman was used to find redundant indicators.</li><li><strong>Ranks instead of raw values.</strong> They make different units comparable in one score.</li></ul></div></section>
+<section class="part"><h2>Result</h2><div><p>175 countries ranked and 10 markets put forward for further study.</p><p>With equal weights, only 6 of the 10 remain. The shortlist depends on priorities that the business must choose.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><ul><li>The data stops in 2015 and describes a past situation.</li><li>The score uses youth population, internet use, GDP and population growth. It contains no education variable, because those repeated the others.</li><li>The weights come from the training reference and were not set by a real client.</li></ul></div></section>
+<section class="part"><h2>Status</h2><div><p>Completed, September 2026.</p></div></section>
+<section class="part"><h2>Links</h2><div><ul class="links"><li class="pending">Notebook not yet published</li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+</body>
+</html>
