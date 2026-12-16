@@ -14,7 +14,7 @@ Based in Guadeloupe, France. OpenClassrooms Data Engineer program, expected May 
 | [Bakery Product Test Network](projects/bakery-pilot.html) | None yet | Pilot in design | None yet |
 | [SuperSmartMarket](projects/supersmartmarket.html) | €9,057 revenue gap traced to 1,379 late entries | Completed | [Code](https://github.com/Samuuniv9/supersmartmarket-sales-audit) |
 | [Medical data migration](projects/medical-migration.html) | 55,500 admissions migrated, 24 automated tests | Completed | [Code](https://github.com/Samuuniv9/migration-donnees-medicales-mongodb) |
-| [NosCités](projects/noscites.html) | 105,858 listings on a two-shard cluster | Technical work completed, final defence pending | [Code](https://github.com/Samuuniv9/noscites-mongodb) |
+| [NosCités](projects/noscites.html) | 105,858 listings on a two-shard cluster | Completed, defended in December 2026 | [Code](https://github.com/Samuuniv9/noscites-mongodb) |
 | [Laplace Immo](projects/laplace-immo.html) | 34,169 property sales in four tables | Completed | [Code](https://github.com/Samuuniv9/laplace-immo-sql) |
 | [Academy EdStats](projects/academy-edstats.html) | 216 countries and territories narrowed to 10 | Completed | [Code](https://github.com/Samuuniv9/edstats-market-preselection) |
 | [Seattle building energy](projects/seattle-energy.html) | Test R² of about 0.67 | In finalization | Not yet published |
