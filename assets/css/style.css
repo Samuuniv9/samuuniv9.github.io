@@ -92,3 +92,4 @@ footer p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.top nav,.actions,.back{display:none}body{font-size:11pt}}
+.shot{margin:1.25rem 0 0}.shot img{border:1px solid #c9d5da}.shot figcaption{margin-top:.5rem;font-size:.95rem}
