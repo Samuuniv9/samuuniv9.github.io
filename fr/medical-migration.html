@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration de données médicales | Samuel Nubery</title>
+<meta name="description" content="Un fichier CSV d’admissions hospitalières transféré vers MongoDB, sans perte, sans doublon et sans correction cachée.">
+<meta property="og:title" content="Migration de données médicales | Samuel Nubery">
+<meta property="og:description" content="Un fichier CSV d’admissions hospitalières transféré vers MongoDB, sans perte, sans doublon et sans correction cachée.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/medical-migration.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-hibiscus">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>Migration de données médicales</h1><p class="lead">Un fichier CSV d’admissions hospitalières transféré vers MongoDB, sans perte, sans doublon et sans correction cachée.</p><p class="status done">Terminé et validé</p><ul class="tags"><li>Python</li><li>pandas</li><li>MongoDB</li><li>Docker</li><li>pytest</li></ul></header>
+<div class="visual"><img src="../assets/img/medical-fr.svg" alt="Étapes : fichier CSV, contrôles, chargement dans MongoDB, nouveaux contrôles" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Un client gardait ses admissions dans un seul fichier CSV, devenu trop limité. C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Conception, développement, tests et documentation.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>55 500 admissions en 15 colonnes, fournies avec l’exercice. Le fichier n’est pas dans le dépôt.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>Docker Compose démarre MongoDB et le script de migration. Le script contrôle le fichier, convertit les types, charge les documents par lots, puis vérifie la base et écrit un rapport.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>Des identifiants stables.</strong> L’identifiant de chaque ligne est calculé à partir de son contenu : relancer le script ne crée jamais de doublon.</li><li><strong>Signaler, sans corriger.</strong> 534 lignes en double et 108 montants négatifs ont été signalés. Les corriger est une décision du client.</li><li><strong>Le minimum de droits.</strong> Des comptes séparés pour l’administration, la migration et la lecture. Les mots de passe restent hors du code.</li><li><strong>Des règles dans la base.</strong> MongoDB refuse un document mal typé, quel que soit le programme qui l’écrit.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>Les 55 500 admissions sont retrouvées dans la base après le chargement. 24 tests automatisés couvrent les relances, les interruptions, les nouveaux fichiers et le remplacement complet.</p></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>Si le client modifie une valeur, la ligne est vue comme nouvelle. Il faudrait un identifiant d’admission à la source.</li><li>Les tests automatisés utilisent un MongoDB simulé. Les exécutions réelles s’appuient sur les contrôles avant et après chargement.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Terminé en novembre 2026, puis validé.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/migration-donnees-medicales-mongodb">Code, schémas et guide d’installation sur GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>

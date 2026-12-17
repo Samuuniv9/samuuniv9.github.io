@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which drinks should be tested first? | Samuel Nubery</title>
+<meta name="description" content="A drink is shortlisted if it meets three conditions. Change them and see what remains.">
+<meta property="og:title" content="Which drinks should be tested first? | Samuel Nubery">
+<meta property="og:description" content="A drink is shortlisted if it meets three conditions. Change them and see what remains.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#bakery">Observe</a><a href="../index.html#nsb">Ask</a><a href="../index.html#test">Test</a><a href="../index.html#projects">Build</a><a href="../index.html#next">Next</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a href="../fr/nsb-dashboard.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
+<main id="main" class="case c-mango">
+<div class="wrap"><a class="back" href="nsb-cycle-1.html">Back to the case study</a><header><h1>Which drinks should be tested first?</h1><p class="lead">A drink is shortlisted if it meets three conditions. Change them and see what remains.</p><p class="status">NSB survey, November 2026, names hidden</p></header>
+<div id="dash"><form class="panel" onsubmit="return false"><div class="ctl"><label for="d-a">Interest<span class="vh"> (at least)</span></label><span class="out"><span aria-hidden="true">at least</span> <output id="o-a" for="d-a"></output></span><input type="range" id="d-a" min="30" max="90" step="5" value="60" aria-describedby="h-a"><p id="h-a">Share of people who answered “yes”.</p></div><div class="ctl"><label for="d-b">Lead<span class="vh"> (at least)</span></label><span class="out"><span aria-hidden="true">at least</span> <output id="o-b" for="d-b"></output></span><input type="range" id="d-b" min="-20" max="30" step="5" value="10" aria-describedby="h-b"><p id="h-b">Gap in interest with the benchmark drink, shown in every group.</p></div><div class="ctl"><label for="d-c">First choices<span class="vh"> (at least)</span></label><span class="out"><span aria-hidden="true">at least</span> <output id="o-c" for="d-c"></output></span><input type="range" id="d-c" min="0" max="10" step="1" value="5" aria-describedby="h-c"><p id="h-c">Number of people who ranked it first.</p></div><button type="button" id="d-r">Back to the NSB rule</button></form>
+<div><p class="count" aria-live="polite"><b id="d-n">4</b> <span id="d-t"></span></p><p class="legend">✓ condition met, ✗ condition not met. The benchmark drink is not in the list.</p><table><thead><tr><th scope="col">Drink</th><th scope="col">Interest</th><th scope="col">Lead</th><th scope="col">First choices</th></tr></thead><tbody id="d-list"></tbody></table><noscript><p>Turn on JavaScript to use this dashboard.</p></noscript></div></div>
+<section class="part"><h2>Key points</h2><div><ul><li>With the NSB rule, four drinks meet all three conditions.</li><li>Energy drinks divide people: 66% interest among current buyers, 27% among the others.</li><li>Each result rests on 25 to 31 votes. The true figure can differ by about 20 points.</li></ul></div></section>
+<section class="part"><h2>How it works</h2><div><p>Answers come from Tally forms. A Python script computes totals by drink, then the page applies the chosen rule. It contains no individual answers.</p></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. This site uses no cookies or tracking.</p></div></footer>
+<script>(function(){if(!document.getElementById('dash'))return;var D=[[85,15,7],[85,12,7],[83,27,2],[80,26,2],[77,4,6],[73,30,3],[72,18,7],[71,28,10],[67,7,5],[60,3,10],[60,0,5],[58,15,8],[58,-12,0],[54,-15,7],[44,-10,2],[44,-10,1],[43,-17,5],[43,-13,3],[43,-17,3],[38,-35,2],[32,-11,1],[31,-38,0],[20,-37,1],[19,-54,0]],X={"pc": "%", "lang": "en", "nm": "Drink", "one": "drink shortlisted", "many": "drinks shortlisted", "of": "out of", "keep": "Shortlisted", "pt": "points", "yes": "condition met", "no": "condition not met"},q=function(i){return document.getElementById(i)},S=['a','b','c'].map(function(i){return q('d-'+i)}),sg=function(v){return v>0?'+'+v:v<0?'\u2212'+-v:'0'};
+function draw(){var m=S.map(function(e){return +e.value}),k=0,h='';D.forEach(function(d,i){var t=d.map(function(v,j){return v>=m[j]}),ok=t[0]&&t[1]&&t[2];if(ok)k++;
+var c=function(j,v,x){return '<td class="'+(t[j]?'y':'n')+'"><span class="v">'+v+' <i aria-hidden="true">'+(t[j]?'\u2713':'\u2717')+'</i><span class="vh"> '+(t[j]?X.yes:X.no)+'</span></span>'+(x||'')+'</td>'};
+h+='<tr class="'+(ok?'on':'')+'"><th scope="row">'+X.nm+' '+(i+1)+(ok?'<em>'+X.keep+'</em>':'')+'</th>'+c(0,d[0]+X.pc,'<span class="bar" aria-hidden="true"><b style="width:'+d[0]+'%"></b></span>')+c(1,sg(d[1]))+c(2,d[2])+'</tr>'});
+q('d-list').innerHTML=h;q('o-a').textContent=m[0]+X.pc;q('o-b').textContent=sg(m[1])+' '+X.pt;q('o-c').textContent=m[2];q('d-n').textContent=k;q('d-t').textContent=(k>1||(!k&&X.lang=='en')?X.many:X.one)+' '+X.of+' '+D.length}
+S.forEach(function(e){e.addEventListener('input',draw)});q('d-r').addEventListener('click',function(){S[0].value=60;S[1].value=10;S[2].value=5;draw()});draw()})()</script>
+</body>
+</html>

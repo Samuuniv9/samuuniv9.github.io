@@ -8,13 +8,14 @@
 <meta property="og:title" content="Seattle building energy | Samuel Nubery">
 <meta property="og:description" content="Predicting the energy use of non-residential buildings from their size, age and activity.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></div>
-<main id="main" class="case">
-<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Seattle building energy</h1><p class="lead">Predicting the energy use of non-residential buildings from their size, age and activity.</p><p class="status ">In finalization, cloud deployment pending</p><ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>BentoML</li></ul></header>
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#bakery">Observe</a><a href="../index.html#nsb">Ask</a><a href="../index.html#test">Test</a><a href="../index.html#projects">Build</a><a href="../index.html#next">Next</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a href="../fr/seattle-energy.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
+<main id="main" class="case c-lime">
+<div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Seattle building energy</h1><p class="lead">Predicting the energy use of non-residential buildings from their size, age and activity.</p><p class="status ">Model complete, API going online next</p><ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>BentoML</li></ul></header>
 <div class="visual"><img src="../assets/img/seattle.svg" alt="Pipeline: building data, features, five models compared, tuned model, local API" width="440"></div>
 <section class="part"><h2>Problem</h2><div><p>Measuring the energy use of every building is expensive. Can it be estimated from information a city already holds? This is an OpenClassrooms training scenario.</p></div></section>
 <section class="part"><h2>My role</h2><div><p>Data preparation, feature engineering, modelling and API.</p></div></section>
@@ -23,7 +24,7 @@
 <section class="part"><h2>Technical decisions</h2><div><ul><li><strong>No other energy readings as inputs.</strong> They would give the answer away.</li><li><strong>Gradient boosting over random forest.</strong> The forest memorized the training data.</li><li><strong>Strict input checks.</strong> The API refuses a negative area or an unknown district before calling the model.</li></ul></div></section>
 <section class="part"><h2>Result</h2><div><p>Test R² of about 0.67: the model explains roughly two thirds of the variation between buildings. Total floor area accounts for about 70% of its decisions.</p></div></section>
 <section class="part"><h2>Limitations</h2><div><ul><li>About a third of the variation is not explained.</li><li>One city and one year of data. It should not be used elsewhere without retraining.</li></ul></div></section>
-<section class="part"><h2>Status</h2><div><p>In finalization. The API works locally, cloud deployment is pending.</p></div></section>
+<section class="part"><h2>Status</h2><div><p>The model is complete and the API runs locally. It still has to be put online before the project is validated.</p></div></section>
 <section class="part"><h2>Links</h2><div><ul class="links"><li class="pending">Code not yet published</li></ul></div></section>
 </div>
 </main>

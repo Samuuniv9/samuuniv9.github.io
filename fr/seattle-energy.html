@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Énergie des bâtiments de Seattle | Samuel Nubery</title>
+<meta name="description" content="Prédire la consommation d’énergie de bâtiments non résidentiels à partir de leur taille, de leur âge et de leur activité.">
+<meta property="og:title" content="Énergie des bâtiments de Seattle | Samuel Nubery">
+<meta property="og:description" content="Prédire la consommation d’énergie de bâtiments non résidentiels à partir de leur taille, de leur âge et de leur activité.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/seattle-energy.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-lime">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>Énergie des bâtiments de Seattle</h1><p class="lead">Prédire la consommation d’énergie de bâtiments non résidentiels à partir de leur taille, de leur âge et de leur activité.</p><p class="status ">Modèle terminé, API à mettre en ligne</p><ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>BentoML</li></ul></header>
+<div class="visual"><img src="../assets/img/seattle-fr.svg" alt="Étapes : données, variables, cinq modèles comparés, modèle optimisé, API locale" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Mesurer la consommation de chaque bâtiment coûte cher. Peut-on l’estimer avec des informations que la ville possède déjà ? C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Préparation des données, création des variables, modélisation et API.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>Données publiques de Seattle, 2016. 1 598 bâtiments non résidentiels restent après nettoyage.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>Cinq modèles ont été comparés par validation croisée en cinq parties, avec 20 % des bâtiments mis de côté pour le test final. Le modèle retenu est servi par une API BentoML locale.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>Aucun autre relevé d’énergie en entrée.</strong> Il donnerait la réponse.</li><li><strong>Le gradient boosting plutôt que la forêt aléatoire.</strong> La forêt apprenait les données par cœur.</li><li><strong>Des entrées contrôlées.</strong> L’API refuse une surface négative ou un quartier inconnu avant d’appeler le modèle.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>Un R² d’environ 0,67 sur le test : le modèle explique environ deux tiers des écarts entre bâtiments. La surface totale compte pour environ 70 % de ses décisions.</p></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>Environ un tiers des écarts n’est pas expliqué.</li><li>Une seule ville et une seule année. Le modèle ne doit pas servir ailleurs sans être réentraîné.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Le modèle est terminé et l’API fonctionne en local. Il reste à la mettre en ligne avant la validation du projet.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li class="pending">Code pas encore publié</li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>
