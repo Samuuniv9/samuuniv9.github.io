@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quelles boissons tester en premier ? | Samuel Nubery</title>
+<title>Quelles boissons tester en premier ? | Samuel Nubéry</title>
 <meta name="description" content="Une boisson est retenue si elle remplit trois conditions. Changez-les et voyez ce qui reste.">
-<meta property="og:title" content="Quelles boissons tester en premier ? | Samuel Nubery">
+<meta property="og:title" content="Quelles boissons tester en premier ? | Samuel Nubéry">
 <meta property="og:description" content="Une boisson est retenue si elle remplit trois conditions. Changez-les et voyez ce qui reste.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffc233">
+<meta name="theme-color" content="#f6fafa">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/nsb-dashboard.html" lang="en" hreflang="en">English</a></nav></div></div>
+<div class="top"><div class="wrap"><a class="home" href="index.html">North Star Business</a><nav aria-label="Principal"><a href="index.html#projects">Projets</a><a href="partenariat.html">Partenariat</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/nsb-dashboard.html" lang="en" hreflang="en">English</a></nav></div></div>
 <main id="main" class="case c-mango">
 <div class="wrap"><a class="back" href="nsb-cycle-1.html">Retour à l’étude de cas</a><header><h1>Quelles boissons tester en premier ?</h1><p class="lead">Une boisson est retenue si elle remplit trois conditions. Changez-les et voyez ce qui reste.</p><p class="status">Enquête NSB, novembre 2026, noms masqués</p></header>
 <div id="dash"><form class="panel" onsubmit="return false"><div class="ctl"><label for="d-a">Envie<span class="vh"> (au moins)</span></label><span class="out"><span aria-hidden="true">au moins</span> <output id="o-a" for="d-a"></output></span><input type="range" id="d-a" min="30" max="90" step="5" value="60" aria-describedby="h-a"><p id="h-a">Part des personnes qui ont répondu « oui ».</p></div><div class="ctl"><label for="d-b">Avance<span class="vh"> (au moins)</span></label><span class="out"><span aria-hidden="true">au moins</span> <output id="o-b" for="d-b"></output></span><input type="range" id="d-b" min="-20" max="30" step="5" value="10" aria-describedby="h-b"><p id="h-b">Écart d’envie avec la boisson repère, montrée dans tous les groupes.</p></div><div class="ctl"><label for="d-c">Premiers choix<span class="vh"> (au moins)</span></label><span class="out"><span aria-hidden="true">au moins</span> <output id="o-c" for="d-c"></output></span><input type="range" id="d-c" min="0" max="10" step="1" value="5" aria-describedby="h-c"><p id="h-c">Nombre de personnes qui l’ont classée première.</p></div><button type="button" id="d-r">Revenir à la règle NSB</button></form>
@@ -22,7 +22,7 @@
 <section class="part"><h2>Comment ça marche</h2><div><p>Les réponses viennent de formulaires Tally. Un script Python calcule les totaux par boisson, puis la page applique la règle choisie. Elle ne contient aucune réponse individuelle.</p></div></section>
 </div>
 </main>
-<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+<footer><div class="wrap"><p>Samuel Nubéry, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
 <script>(function(){if(!document.getElementById('dash'))return;var D=[[85,15,7],[85,12,7],[83,27,2],[80,26,2],[77,4,6],[73,30,3],[72,18,7],[71,28,10],[67,7,5],[60,3,10],[60,0,5],[58,15,8],[58,-12,0],[54,-15,7],[44,-10,2],[44,-10,1],[43,-17,5],[43,-13,3],[43,-17,3],[38,-35,2],[32,-11,1],[31,-38,0],[20,-37,1],[19,-54,0]],X={"pc": " %", "lang": "fr", "nm": "Boisson", "one": "boisson retenue", "many": "boissons retenues", "of": "sur", "keep": "Retenue", "pt": "points", "yes": "condition remplie", "no": "condition non remplie"},q=function(i){return document.getElementById(i)},S=['a','b','c'].map(function(i){return q('d-'+i)}),sg=function(v){return v>0?'+'+v:v<0?'\u2212'+-v:'0'};
 function draw(){var m=S.map(function(e){return +e.value}),k=0,h='';D.forEach(function(d,i){var t=d.map(function(v,j){return v>=m[j]}),ok=t[0]&&t[1]&&t[2];if(ok)k++;
 var c=function(j,v,x){return '<td class="'+(t[j]?'y':'n')+'"><span class="v">'+v+' <i aria-hidden="true">'+(t[j]?'\u2713':'\u2717')+'</i><span class="vh"> '+(t[j]?X.yes:X.no)+'</span></span>'+(x||'')+'</td>'};

@@ -1,4 +1,4 @@
-# Samuel Nubery: portfolio
+# Samuel Nubéry: portfolio
 
 Data Engineer in Training | Market and Territorial Data Systems
 
