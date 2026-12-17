@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NosCités, locations courte durée | Samuel Nubery</title>
+<meta name="description" content="Une base de locations restaurée depuis une sauvegarde, analysée, puis conçue pour survivre à une panne.">
+<meta property="og:title" content="NosCités, locations courte durée | Samuel Nubery">
+<meta property="og:description" content="Une base de locations restaurée depuis une sauvegarde, analysée, puis conçue pour survivre à une panne.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/noscites.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-lagoon">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>NosCités, locations courte durée</h1><p class="lead">Une base de locations restaurée depuis une sauvegarde, analysée, puis conçue pour survivre à une panne.</p><p class="status done">Terminé et validé</p><ul class="tags"><li>MongoDB</li><li>Python</li><li>Polars</li><li>Power BI</li><li>Réplication</li><li>Sharding</li></ul></header>
+<div class="visual"><img src="../assets/img/noscites-fr.svg" alt="Un routeur envoie les données de Paris vers un shard et celles de Lyon vers un autre" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Une association qui étudie l’effet des locations courte durée sur le logement a perdu sa base de Paris. Il restait une sauvegarde CSV. C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Import des données, analyse, tableau de bord et architecture de la base.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>95 885 annonces à Paris, relevées en juin 2024, et 9 973 à Lyon : 105 858 au total, avec 75 champs chacune.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>Des requêtes MongoDB et Polars ont produit les statistiques, et Power BI le tableau de bord. J’ai ensuite construit un groupe de serveurs répliqués avec un arbitre, puis un cluster séparé avec un shard par ville.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>Répartir par ville, puis par identifiant.</strong> La ville seule n’a que deux valeurs et ne se découpe pas. Une clé hachée aurait mélangé les deux villes.</li><li><strong>Un arbitre pour les élections.</strong> Il vote sans stocker de données, ce qui évite un troisième serveur de données.</li><li><strong>Une source Python pour Power BI.</strong> Elle remplace un connecteur MongoDB qui n’est plus maintenu.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>Quand j’ai arrêté le serveur de Paris, la copie de Lyon a pris le relais. Dans le cluster, chaque ville se trouve entièrement sur son shard.</p><figure class="shot"><img src="../assets/img/noscites-powerbi.png" alt="Tableau de bord Power BI : taux de réservation estimé par type de logement et par quartier, nombre d’annonces, part de super-hôtes" width="875"><figcaption>Tableau de bord Power BI des annonces de Paris. Les mois 1 à 3 sont des périodes de 30 jours à partir de mi-juin 2024.</figcaption></figure></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>Tous les serveurs tournaient sur un seul ordinateur, sur des ports différents. Les coupures réseau entre deux vrais sites n’ont pas été testées.</li><li>Un jour indisponible peut être réservé ou bloqué par l’hôte : les taux de réservation sont des estimations.</li><li>En production, chaque shard devrait lui aussi être répliqué.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Terminé et validé en décembre 2026.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/noscites-mongodb">Requêtes, notebook et scripts du cluster sur GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>

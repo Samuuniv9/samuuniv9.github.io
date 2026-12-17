@@ -8,21 +8,22 @@
 <meta property="og:title" content="Bakery Product Test Network | Samuel Nubery">
 <meta property="og:description" content="A data-enabled product testing and pooled procurement system for independent bakeries in Guadeloupe.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#nsb">Case study</a><a href="../index.html#projects">Projects</a><a href="../index.html#skills">Skills</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a href="../fr/bakery-pilot.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
-<main id="main" class="case">
+<div class="top"><div class="wrap"><a class="home" href="../index.html">Samuel Nubery</a><nav aria-label="Main"><a href="../index.html#bakery">Observe</a><a href="../index.html#nsb">Ask</a><a href="../index.html#test">Test</a><a href="../index.html#projects">Build</a><a href="../index.html#next">Next</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a><a href="../fr/bakery-pilot.html" lang="fr" hreflang="fr">Français</a></nav></div></div>
+<main id="main" class="case c-lagoon">
 <div class="wrap"><a class="back" href="../index.html#projects">All projects</a><header><h1>Bakery Product Test Network</h1><p class="lead">A data-enabled product testing and pooled procurement system for independent bakeries in Guadeloupe.</p><p class="status plan">Pilot in design</p><ul class="tags"><li>PostgreSQL (planned)</li><li>Retail operations</li><li>Pooled procurement</li></ul></header>
 <div class="visual"><img src="../assets/img/bakery.svg" alt="Eight planned data entities, from bakery to grouped order" width="440"></div>
 <section class="part"><h2>Problem</h2><div><p>An independent bakery has little room for a product that does not sell, and orders too little to get good terms alone.</p></div></section>
 <section class="part"><h2>My role</h2><div><p>I am designing the pilot, the data model and the measures.</p></div></section>
-<section class="part"><h2>Data</h2><div><p>None yet. The plan covers product, sales and stock data from participating bakeries. Their data would stay private.</p></div></section>
-<section class="part"><h2>Architecture or method</h2><div><p>The planned system will:</p><ul><li>standardize product, sales and stock data from participating bakeries</li><li>measure sell-through, margin and reorder rates</li><li>recommend which products should be retained</li><li>consolidate purchasing needs across several bakeries</li><li>reduce the risk of ordering unfamiliar products blindly</li></ul></div></section>
+<section class="part"><h2>Data</h2><div><p>No sales data yet. The starting point is a <a href="bakery-survey.html">survey held in 2024</a>: eight bakeries and pastry shops answered, and five mentioned stock, losses or missing products.</p><p>Data from participating bakeries would stay private.</p></div></section>
+<section class="part"><h2>Architecture or method</h2><div><ol><li><strong>Ask.</strong> The bakery’s customers answer a short survey about one product, for two weeks. It runs for four weeks if it has fewer than 50 answers.</li><li><strong>Reserve.</strong> Reservation requests give a first quantity to prepare or buy.</li><li><strong>Track.</strong> If the product is launched, three numbers are enough: delivered, sold and left.</li></ol><p>The product comes first from the bakery’s own range. A drink already studied by NSB can also be tested. With several bakeries, purchases could be pooled.</p></div></section>
 <section class="part"><h2>Technical decisions</h2><div><p>Eight entities are planned: bakery, product, product test, stock movement, sale, reorder, supplier and grouped order. A product test links one product to one bakery for a set period, so results can be compared.</p></div></section>
 <section class="part"><h2>Result</h2><div><p>No results yet. The pilot would be judged on:</p><ul><li>sell-through rate and time to sell</li><li>gross margin</li><li>reorder rate</li><li>number of bakeries adopting each product</li><li>unsold stock</li><li>grouped order volume</li></ul></div></section>
-<section class="part"><h2>Limitations</h2><div><p>No partner bakery, agreement or commercial result exists today. A small pilot will show whether the method works, not how large the market is.</p></div></section>
+<section class="part"><h2>Limitations</h2><div><p>No partner bakery, agreement or commercial result exists today, and no pre-order has been opened. The method does not solve supplier prices or cash management.</p></div></section>
 <section class="part"><h2>Status</h2><div><p>In design.</p></div></section>
 <section class="part"><h2>Links</h2><div><ul class="links"><li><a href="nsb-cycle-1.html">NSB Cycle 1, the study behind this pilot</a></li><li class="pending">No repository yet</li></ul></div></section>
 </div>

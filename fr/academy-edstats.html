@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy, présélection de marchés | Samuel Nubery</title>
+<meta name="description" content="Quels pays une école en ligne devrait-elle étudier en premier ? Une réponse à partir des données de la Banque mondiale, avec ses limites.">
+<meta property="og:title" content="Academy, présélection de marchés | Samuel Nubery">
+<meta property="og:description" content="Quels pays une école en ligne devrait-elle étudier en premier ? Une réponse à partir des données de la Banque mondiale, avec ses limites.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/academy-edstats.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-sky">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>Academy, présélection de marchés</h1><p class="lead">Quels pays une école en ligne devrait-elle étudier en premier ? Une réponse à partir des données de la Banque mondiale, avec ses limites.</p><p class="status done">Terminé et validé</p><ul class="tags"><li>Python</li><li>pandas</li><li>Statistiques</li><li>uv</li></ul></header>
+<div class="visual"><img src="../assets/img/edstats-fr.svg" alt="Étapes : 216 pays, 15 indicateurs, 6 gardés, 175 pays classés, 10 marchés" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Une école en ligne veut se développer à l’étranger. Il lui faut une liste courte de pays avant de payer des études de marché. C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Contrôle de la qualité des données, choix des indicateurs, score et présentation.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>Cinq fichiers EdStats de la Banque mondiale, avec 3 665 indicateurs. La comparaison utilise les moyennes de 2010 à 2015.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>Chaque filtre est noté : regroupements régionaux retirés, indicateurs trop peu remplis écartés, indicateurs redondants retirés, puis pays classés sur quatre variables.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>Une valeur manquante reste manquante.</strong> Aucune n’a été remplacée par zéro ni estimée.</li><li><strong>Une corrélation de rangs.</strong> Les pays ont des tailles très inégales : la méthode de Spearman repère mieux les indicateurs redondants.</li><li><strong>Des rangs plutôt que des valeurs brutes.</strong> Ils rendent des unités différentes comparables dans un seul score.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>175 pays classés et 10 marchés proposés pour une étude plus poussée.</p><p>À poids égaux, seuls 6 des 10 restent. La liste dépend donc des priorités que l’entreprise doit choisir.</p></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>Les données s’arrêtent en 2015 et décrivent une situation passée.</li><li>Le score utilise la population jeune, l’accès à internet, le PIB et la croissance de la population. Il ne contient aucune variable d’éducation, car elles répétaient les autres.</li><li>Les poids viennent de la formation, pas d’un vrai client.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Terminé en septembre 2026, puis validé.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/edstats-market-preselection">Notebook, environnement et résultats sur GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>

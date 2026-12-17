@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperSmartMarket, audit des ventes | Samuel Nubery</title>
+<meta name="description" content="Pourquoi le chiffre d’affaires passé d’un magasin changeait, et comment l’arrêter.">
+<meta property="og:title" content="SuperSmartMarket, audit des ventes | Samuel Nubery">
+<meta property="og:description" content="Pourquoi le chiffre d’affaires passé d’un magasin changeait, et comment l’arrêter.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/supersmartmarket.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-guava">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>SuperSmartMarket, audit des ventes</h1><p class="lead">Pourquoi le chiffre d’affaires passé d’un magasin changeait, et comment l’arrêter.</p><p class="status done">Terminé et validé</p><ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Qualité des données</li><li>Audit</li></ul></header>
+<div class="visual"><img src="../assets/img/supermarket-fr.svg" alt="Barres : 275 187 € vus le 14 août, puis 284 244 € vus le 16 août" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Le tableau de bord affichait 275 186,59 € pour le 14 août 2024 le jour même, puis 284 243,88 € deux jours plus tard. Personne ne savait l’expliquer. C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Audit des données, documentation de la base, analyse SQL, recommandations et prototype.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>Une journée de ventes (41 377 articles), avec les produits, clients, employés et le calendrier, plus 207 489 lignes de journal sur deux jours.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>J’ai reconstruit les données en étoile dans PostgreSQL, contrôlé chaque table avec sa source, puis croisé les ventes et les journaux.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>Clôturer chaque journée.</strong> Une règle refuse toute vente ajoutée à un jour clôturé. Une correction passe par une procédure unique, avec un motif obligatoire.</li><li><strong>Garder le prix avec la vente.</strong> Le chiffre d’affaires était recalculé au prix du jour : chaque changement de prix réécrivait le passé.</li><li><strong>Tracer chaque écriture.</strong> 207 469 opérations venaient d’un compte absent de la table des employés.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>L’écart de 9 057,29 € vient de 1 379 articles saisis le 15 août, magasins fermés, mais datés du 14 août. Les montants correspondent au centime près.</p><p>Sept tests rejouent les incidents sur le prototype corrigé, et tous passent. Le chiffre d’affaires reste le même si tous les prix doublent.</p></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>Le prototype tourne sur PostgreSQL. L’entreprise utilise SQL Server et un cube d’analyse séparé : les règles seraient à adapter.</li><li>Une seule journée de ventes était disponible.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Terminé et validé en octobre 2026.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/supersmartmarket-sales-audit">Scripts SQL, données d’exemple et tests sur GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>

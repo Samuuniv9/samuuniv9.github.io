@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace Immo, ventes immobilières | Samuel Nubery</title>
+<meta name="description" content="Une base relationnelle qui répond à 12 questions métier sur les ventes immobilières en France.">
+<meta property="og:title" content="Laplace Immo, ventes immobilières | Samuel Nubery">
+<meta property="og:description" content="Une base relationnelle qui répond à 12 questions métier sur les ventes immobilières en France.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffc233">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="top"><div class="wrap"><a class="home" href="index.html">Samuel Nubery</a><nav aria-label="Principal"><a href="index.html#bakery">Observer</a><a href="index.html#nsb">Demander</a><a href="index.html#test">Tester</a><a href="index.html#projects">Construire</a><a href="index.html#next">La suite</a><a href="index.html#about">À propos</a><a href="index.html#contact">Contact</a><a href="../projects/laplace-immo.html" lang="en" hreflang="en">English</a></nav></div></div>
+<main id="main" class="case c-grape">
+<div class="wrap"><a class="back" href="index.html#projects">Tous les projets</a><header><h1>Laplace Immo, ventes immobilières</h1><p class="lead">Une base relationnelle qui répond à 12 questions métier sur les ventes immobilières en France.</p><p class="status done">Terminé et validé</p><ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Modélisation</li><li>pgAdmin</li></ul></header>
+<div class="visual"><img src="../assets/img/laplace-fr.svg" alt="Modèle de données : région, commune, bien et vente" width="440"></div>
+<section class="part"><h2>Problème</h2><div><p>Un réseau immobilier voulait comparer les prix et les volumes de vente par région, à partir de plusieurs fichiers publics. C’est un scénario de formation OpenClassrooms.</p></div></section>
+<section class="part"><h2>Mon rôle</h2><div><p>Dictionnaire des données, modèle, création de la base, chargement et requêtes.</p></div></section>
+<section class="part"><h2>Données</h2><div><p>Les ventes immobilières publiques du premier semestre 2020, avec des références géographiques et de population. Après préparation : 34 169 ventes, 34 169 biens, 3 125 communes et 17 régions.</p></div></section>
+<section class="part"><h2>Méthode</h2><div><p>Un seul dictionnaire des données sert de base au modèle, au schéma SQL et aux fichiers d’import. Le nombre de lignes a été comparé aux fichiers sources après le chargement.</p></div></section>
+<section class="part"><h2>Choix techniques</h2><div><ul><li><strong>La région dans sa propre table.</strong> Le nom d’une région dépend de la région, pas de la commune.</li><li><strong>Les noms des acheteurs retirés.</strong> C’étaient des données personnelles, inutiles pour les 12 questions.</li><li><strong>Les codes commune stockés en texte.</strong> Les codes d’outre-mer gardent leurs cinq caractères, et les liaisons fonctionnent.</li></ul></div></section>
+<section class="part"><h2>Résultat</h2><div><p>12 requêtes SQL, une par question métier, relancées et comparées aux résultats présentés au départ.</p></div></section>
+<section class="part"><h2>Limites</h2><div><ul><li>241 biens avec une surface incohérente sont exclus du prix au mètre carré.</li><li>18 ventes sans prix sont gardées, mais pas utilisées dans les calculs de prix.</li><li>Six mois de données ne montrent pas une tendance longue.</li></ul></div></section>
+<section class="part"><h2>Statut</h2><div><p>Terminé en septembre 2026, puis validé.</p></div></section>
+<section class="part"><h2>Liens</h2><div><ul class="links"><li><a href="https://github.com/Samuuniv9/laplace-immo-sql">Scripts SQL et résultats sur GitHub</a></li></ul></div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Samuel Nubery, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+</body>
+</html>
