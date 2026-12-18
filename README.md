@@ -8,7 +8,7 @@ Based in Guadeloupe, France. OpenClassrooms Data Engineer program, expected May 
 
 ## Projects
 
-OpenClassrooms program: 6 projects validated out of 13. The Seattle project still needs its API online.
+OpenClassrooms program: 5 projects validated out of 12. The Seattle project still needs its API online.
 
 | Project | Main result | Status | Evidence |
 |---|---|---|---|
