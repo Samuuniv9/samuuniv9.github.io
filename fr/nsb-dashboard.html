@@ -22,7 +22,7 @@
 <section class="part"><h2>Comment ça marche</h2><div><p>Les réponses viennent de formulaires Tally. Un script Python calcule les totaux par boisson, puis la page applique la règle choisie. Elle ne contient aucune réponse individuelle.</p></div></section>
 </div>
 </main>
-<footer><div class="wrap"><p>Samuel Nubéry, Guadeloupe. Site sans cookies ni mesure d’audience.</p></div></footer>
+<footer><div class="wrap"><p>Samuel Nubéry, Guadeloupe. Site sans cookies ni mesure d’audience.</p><nav class="foot" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav></div></footer>
 <script>(function(){if(!document.getElementById('dash'))return;var D=[[85,15,7],[85,12,7],[83,27,2],[80,26,2],[77,4,6],[73,30,3],[72,18,7],[71,28,10],[67,7,5],[60,3,10],[60,0,5],[58,15,8],[58,-12,0],[54,-15,7],[44,-10,2],[44,-10,1],[43,-17,5],[43,-13,3],[43,-17,3],[38,-35,2],[32,-11,1],[31,-38,0],[20,-37,1],[19,-54,0]],X={"pc": " %", "lang": "fr", "nm": "Boisson", "one": "boisson retenue", "many": "boissons retenues", "of": "sur", "keep": "Retenue", "pt": "points", "yes": "condition remplie", "no": "condition non remplie"},q=function(i){return document.getElementById(i)},S=['a','b','c'].map(function(i){return q('d-'+i)}),sg=function(v){return v>0?'+'+v:v<0?'\u2212'+-v:'0'};
 function draw(){var m=S.map(function(e){return +e.value}),k=0,h='';D.forEach(function(d,i){var t=d.map(function(v,j){return v>=m[j]}),ok=t[0]&&t[1]&&t[2];if(ok)k++;
 var c=function(j,v,x){return '<td class="'+(t[j]?'y':'n')+'"><span class="v">'+v+' <i aria-hidden="true">'+(t[j]?'\u2713':'\u2717')+'</i><span class="vh"> '+(t[j]?X.yes:X.no)+'</span></span>'+(x||'')+'</td>'};
